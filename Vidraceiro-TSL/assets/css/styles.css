@@ -1,0 +1,552 @@
+/* ==========================================================================
+   APP VIDRACEIRO PRO - STYLESHEET
+   Design System, Custom Components & Glassmorphism Theme
+   ========================================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&family=Oswald:wght@500;600;700&display=swap');
+
+:root {
+  --bg-main: #090A0D;
+  --bg-card: #12141A;
+  --bg-card-hover: #181B22;
+  --bg-elevated: #1D212B;
+  --border-color: #262B36;
+  --border-glow: rgba(255, 138, 0, 0.35);
+  --primary: #FF8A00;
+  --primary-hover: #FF7300;
+  --primary-light: #FFA726;
+  --primary-glow: rgba(255, 138, 0, 0.45);
+  --text-main: #F5F5F7;
+  --text-muted: #94A1B2;
+  --text-dim: #64748B;
+  --font-body: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-heading: 'Outfit', sans-serif;
+  --font-display: 'Oswald', sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--bg-main);
+  color: var(--text-main);
+  font-family: var(--font-body);
+}
+
+body {
+  background-color: var(--bg-main);
+  color: var(--text-main);
+  overflow-x: hidden;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #090A0D;
+}
+::-webkit-scrollbar-thumb {
+  background: #262B36;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--primary);
+}
+
+/* Typography Helpers */
+.font-display {
+  font-family: var(--font-display);
+  letter-spacing: 0.5px;
+}
+
+.font-heading {
+  font-family: var(--font-heading);
+}
+
+.text-gradient-orange {
+  background: linear-gradient(135deg, #FF8A00 0%, #FFB347 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.text-gradient-white {
+  background: linear-gradient(180deg, #FFFFFF 40%, #D1D5DB 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Ambient Lighting Glows */
+.ambient-glow {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(120px);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.glow-orange {
+  background: radial-gradient(circle, rgba(255, 138, 0, 0.15) 0%, rgba(255, 138, 0, 0) 70%);
+}
+
+.glow-orange-subtle {
+  background: radial-gradient(circle, rgba(255, 138, 0, 0.08) 0%, rgba(255, 138, 0, 0) 70%);
+}
+
+/* Modern Card Styling */
+.card-modern {
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: 14px;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+  overflow: hidden;
+}
+
+.card-modern:hover {
+  background: var(--bg-card-hover);
+  border-color: rgba(255, 138, 0, 0.4);
+  transform: translateY(-3px);
+  box-shadow: 0 12px 30px -10px rgba(0, 0, 0, 0.6), 0 0 20px -5px rgba(255, 138, 0, 0.15);
+}
+
+/* Glowing Border Effect for Highlighted Cards */
+.card-highlight {
+  background: linear-gradient(180deg, #161A22 0%, #101217 100%);
+  border: 1px solid rgba(255, 138, 0, 0.4);
+  box-shadow: 0 0 35px -10px rgba(255, 138, 0, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+  border-radius: 16px;
+  position: relative;
+}
+
+/* Primary CTA Button */
+.btn-cta {
+  background: linear-gradient(135deg, #FF8A00 0%, #FF6F00 100%);
+  color: #0A0A0B;
+  font-weight: 800;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 10px;
+  box-shadow: 0 8px 25px -4px rgba(255, 138, 0, 0.5), 0 0 0 1px rgba(255, 255, 255, 0.2) inset;
+  transition: all 0.25s ease;
+  position: relative;
+  overflow: hidden;
+  cursor: pointer;
+  border: none;
+  font-family: var(--font-heading);
+}
+
+.btn-cta::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.35), transparent);
+  transition: 0.6s ease;
+}
+
+.btn-cta:hover {
+  transform: translateY(-2px) scale(1.01);
+  box-shadow: 0 12px 32px -4px rgba(255, 138, 0, 0.7), 0 0 0 1px rgba(255, 255, 255, 0.4) inset;
+  background: linear-gradient(135deg, #FFA024 0%, #FF7A00 100%);
+  color: #000000;
+}
+
+.btn-cta:hover::before {
+  left: 100%;
+}
+
+.btn-cta:active {
+  transform: translateY(1px);
+}
+
+/* Pulse animation for key CTAs */
+@keyframes pulse-subtle {
+  0%, 100% {
+    box-shadow: 0 8px 25px -4px rgba(255, 138, 0, 0.5), 0 0 0 0 rgba(255, 138, 0, 0.5);
+  }
+  50% {
+    box-shadow: 0 8px 30px -4px rgba(255, 138, 0, 0.75), 0 0 0 10px rgba(255, 138, 0, 0);
+  }
+}
+
+.animate-pulse-cta {
+  animation: pulse-subtle 2.5s infinite;
+}
+
+/* Modern Badge */
+.badge-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 14px;
+  background: rgba(255, 138, 0, 0.1);
+  border: 1px solid rgba(255, 138, 0, 0.3);
+  border-radius: 9999px;
+  color: #FFA726;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+}
+
+.badge-tag {
+  display: inline-block;
+  padding: 4px 10px;
+  background: #181C24;
+  border: 1px solid #2D3442;
+  border-radius: 6px;
+  color: #CBD5E1;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+/* FAQ Accordion Transitions */
+.faq-answer {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.35s cubic-bezier(0.4, 0, 0.2, 1), padding 0.35s ease, opacity 0.3s ease;
+  opacity: 0;
+}
+
+.faq-item.active .faq-answer {
+  max-height: 500px;
+  opacity: 1;
+  padding-bottom: 18px;
+}
+
+.faq-item.active .faq-icon {
+  transform: rotate(45deg);
+  color: var(--primary);
+}
+
+.faq-icon {
+  transition: transform 0.3s ease, color 0.3s ease;
+}
+
+/* Floating Bottom Bar */
+.floating-bar {
+  transform: translateY(150%);
+  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.35s ease;
+  opacity: 0;
+}
+
+.floating-bar.visible {
+  transform: translateY(0);
+  opacity: 1;
+}
+
+/* Live Purchase Toast Notification */
+.purchase-toast {
+  transform: translateX(-120%);
+  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.4s ease;
+  opacity: 0;
+  z-index: 999;
+}
+
+.purchase-toast.show {
+  transform: translateX(0);
+  opacity: 1;
+}
+
+/* Tab filter button styling */
+.tab-btn {
+  background: #14171E;
+  border: 1px solid #262B36;
+  color: #94A1B2;
+  padding: 8px 18px;
+  border-radius: 9999px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  white-space: nowrap;
+}
+
+.tab-btn:hover {
+  border-color: #3B4252;
+  color: #F5F5F7;
+}
+
+.tab-btn.active {
+  background: rgba(255, 138, 0, 0.15);
+  border-color: var(--primary);
+  color: #FFB347;
+  box-shadow: 0 0 15px -3px rgba(255, 138, 0, 0.3);
+}
+
+/* Interactive Image Hover Zoom */
+.img-zoom-container {
+  overflow: hidden;
+  border-radius: 10px;
+}
+
+.img-zoom-container img {
+  transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.img-zoom-container:hover img {
+  transform: scale(1.04);
+}
+
+/* Mobile responsive constraints */
+@media (max-width: 640px) {
+  .hero-headline {
+    font-size: 32px !important;
+    line-height: 1.1 !important;
+  }
+  .section-title {
+    font-size: 26px !important;
+  }
+}
+
+/* ==========================================================================
+   WHATSAPP WEB DARK MODE AUTHENTIC UI COMPONENT
+   ========================================================================== */
+.wa-web-frame {
+  background-color: #0b141a;
+  border: 1px solid #233138;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 16px 40px -10px rgba(0, 0, 0, 0.7);
+  display: flex;
+  flex-direction: column;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+
+.wa-header {
+  background-color: #202c33;
+  padding: 10px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid #2a3942;
+  height: 58px;
+}
+
+.wa-avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  object-fit: cover;
+  flex-shrink: 0;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.wa-header-name {
+  color: #e9edef;
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1.2;
+}
+
+.wa-header-status {
+  color: #8696a0;
+  font-size: 11px;
+}
+
+.wa-header-icons {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  color: #aebac1;
+}
+
+.wa-header-icons svg {
+  width: 18px;
+  height: 18px;
+  cursor: pointer;
+  transition: color 0.2s;
+}
+
+.wa-header-icons svg:hover {
+  color: #e9edef;
+}
+
+.wa-body {
+  background-color: #0b141a;
+  background-image: radial-gradient(#1c2930 1.2px, transparent 1.2px);
+  background-size: 18px 18px;
+  padding: 16px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  position: relative;
+  min-height: 340px;
+}
+
+.wa-date-pill {
+  align-self: center;
+  background-color: #182229;
+  color: #8696a0;
+  font-size: 11px;
+  font-weight: 500;
+  padding: 4px 12px;
+  border-radius: 8px;
+  margin-bottom: 6px;
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+  box-shadow: 0 1px 1px rgba(0,0,0,0.2);
+}
+
+.wa-bubble-in {
+  align-self: flex-start;
+  background-color: #202c33;
+  color: #e9edef;
+  padding: 7px 11px 8px;
+  border-radius: 8px;
+  border-top-left-radius: 2px;
+  max-width: 90%;
+  font-size: 13px;
+  line-height: 1.45;
+  box-shadow: 0 1px 0.5px rgba(11,20,26,.13);
+  position: relative;
+}
+
+.wa-bubble-out {
+  align-self: flex-end;
+  background-color: #005c4b;
+  color: #e9edef;
+  padding: 7px 11px 8px;
+  border-radius: 8px;
+  border-top-right-radius: 2px;
+  max-width: 90%;
+  font-size: 13px;
+  line-height: 1.45;
+  box-shadow: 0 1px 0.5px rgba(11,20,26,.13);
+  position: relative;
+}
+
+.wa-time {
+  float: right;
+  font-size: 10px;
+  color: #8696a0;
+  margin-left: 10px;
+  margin-top: 4px;
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+}
+
+.wa-check-blue {
+  color: #53bdeb;
+  font-size: 12px;
+  font-weight: bold;
+}
+
+.wa-footer {
+  background-color: #202c33;
+  padding: 8px 12px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border-top: 1px solid #2a3942;
+  height: 52px;
+}
+
+.wa-footer-input {
+  flex: 1;
+  background-color: #2a3942;
+  border-radius: 8px;
+  padding: 7px 14px;
+  color: #8696a0;
+  font-size: 13px;
+  user-select: none;
+}
+
+/* ==========================================================================
+   UPGRADE POP-UP MODAL
+   ========================================================================== */
+#upgrade-modal.active {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+#upgrade-modal.active > div {
+  transform: scale(1);
+}
+
+/* ==========================================================================
+   TESTIMONIAL AUTOMATIC CAROUSEL
+   ========================================================================== */
+.carousel-track-wrapper {
+  overflow: hidden;
+  position: relative;
+  width: 100%;
+  border-radius: 18px;
+}
+
+.testimonial-track {
+  display: flex;
+  transition: transform 0.5s cubic-bezier(0.25, 1, 0.5, 1);
+  will-change: transform;
+}
+
+.testimonial-slide {
+  flex: 0 0 100%;
+  max-width: 100%;
+  padding: 0 8px;
+}
+
+@media (min-width: 768px) {
+  .testimonial-slide {
+    flex: 0 0 50%;
+    max-width: 50%;
+    padding: 0 12px;
+  }
+}
+
+.carousel-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 9999px;
+  background-color: #2D3442;
+  transition: all 0.3s ease;
+  cursor: pointer;
+}
+
+.carousel-dot.active {
+  width: 28px;
+  background-color: var(--primary);
+  box-shadow: 0 0 10px rgba(255, 138, 0, 0.5);
+}
+
+.carousel-btn {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: rgba(18, 20, 26, 0.85);
+  backdrop-filter: blur(8px);
+  border: 1px solid #2B3342;
+  color: #F5F5F7;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.5);
+  z-index: 20;
+}
+
+.carousel-btn:hover {
+  background: var(--primary);
+  color: #000;
+  border-color: var(--primary);
+  transform: scale(1.08);
+  box-shadow: 0 0 15px rgba(255, 138, 0, 0.4);
+}
+
+
+
